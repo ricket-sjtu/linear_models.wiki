@@ -403,4 +403,14 @@ lm(formula = ABUND ~ L.AREA + GRAZE, data = Loyn)
 Coefficients:
 (Intercept)       L.AREA       GRAZE2       GRAZE3       GRAZE4       GRAZE5  
     15.7164       7.2472       0.3826      -0.1893      -1.5916     -11.8938
-``` 
+```
+
+## 5. Model validation
+Once the optimal model has been found, it is time to apply a model validation:
+- Scatter plot of (standardized) residuals $\epsilon$ against fitted values $\hat{y}$ to assess the **homoskedasticity assumption**.
+- Make a **histogram of residuals** to verify **normality assumption**. You can also use **QQ-plot**.
+- Plot the residuals against each independent variable used in the model. If pattern is seen, the model is violating the **assumption of independence**.
+- Plot the residuals against each explanatory variable **NOT** used in the model. If you
+see a pattern, include the omitted explanatory variable and refit the model. If the
+residuals patterns disappear, include the term, even if it is not significant.
+- Asses the model for **influential observations**. A useful tool is the **Cook distance** function.
