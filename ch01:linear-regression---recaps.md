@@ -176,6 +176,7 @@ The **Coefficients** part gives:
 - standard errors,
 - $t$-values, and
 - $p$-values
+
 For the nomianl variable `GRAZE`, four dummy variables are created:
 - `GRAZE2`
 - `GRAZE3`
