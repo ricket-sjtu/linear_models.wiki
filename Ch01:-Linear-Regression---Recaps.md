@@ -237,4 +237,170 @@ Residuals 46 1714.4    37.3
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 
-#### 
+## 4. Model Selection
+
+### 4.1 Three main approaches
+- Drop individual explanatory variables one by one based on hypothesis testing
+procedures.
+- Drop individual explanatory variables one by one (and each time refit the model)
+and use a model selection criteria like the AIC or BIC to decide on the optimal
+model.
+- Specify a priori chosen models, and compare these models with each other.
+
+We can use three diferent approaches:
+- **Backward selection**
+- **Forward selection**
+- **Forward-backward hybrid selection**
+
+### 4.2 Backward selection
+```
+step(mod1, direction="backward")
+Start:  AIC=211.6
+ABUND ~ L.AREA + L.DIST + L.LDIST + YR.ISOL + GRAZE + ALT
+
+          Df Sum of Sq    RSS    AIC
+- L.DIST   1      0.55 1715.0 209.62 <---
+- YR.ISOL  1      1.81 1716.2 209.66
+- L.LDIST  1      5.19 1719.6 209.77
+- ALT      1      7.47 1721.9 209.85
+<none>                 1714.4 211.60
+- GRAZE    4    413.50 2127.9 215.70
+- L.AREA   1    770.01 2484.4 230.38
+
+Step:  AIC=209.62
+ABUND ~ L.AREA + L.LDIST + YR.ISOL + GRAZE + ALT
+
+          Df Sum of Sq    RSS    AIC
+- YR.ISOL  1      1.73 1716.7 207.68 <---
+- ALT      1      7.07 1722.0 207.85
+- L.LDIST  1      8.57 1723.5 207.90
+<none>                 1715.0 209.62
+- GRAZE    4    413.28 2128.2 213.71
+- L.AREA   1    769.64 2484.6 228.38
+
+Step:  AIC=207.68
+ABUND ~ L.AREA + L.LDIST + GRAZE + ALT
+
+          Df Sum of Sq    RSS    AIC
+- L.LDIST  1      8.32 1725.0 205.95 <---
+- ALT      1      9.71 1726.4 205.99
+<none>                 1716.7 207.68
+- GRAZE    4    848.77 2565.5 222.18
+- L.AREA   1    790.20 2506.9 226.88
+
+Step:  AIC=205.95
+ABUND ~ L.AREA + GRAZE + ALT
+
+         Df Sum of Sq    RSS    AIC
+- ALT     1      5.37 1730.4 204.12 <---
+<none>                1725.0 205.95
+- GRAZE   4    914.23 2639.3 221.76
+- L.AREA  1   1130.78 2855.8 232.18
+
+Step:  AIC=204.12
+ABUND ~ L.AREA + GRAZE
+
+         Df Sum of Sq    RSS    AIC
+<none>                1730.4 204.12
+- GRAZE   4    1136.5 2866.9 224.40
+- L.AREA  1    1153.8 2884.2 230.73
+
+Call:
+lm(formula = ABUND ~ L.AREA + GRAZE, data = Loyn)
+
+Coefficients:
+(Intercept)       L.AREA       GRAZE2       GRAZE3       GRAZE4       GRAZE5  
+    15.7164       7.2472       0.3826      -0.1893      -1.5916     -11.8938
+```
+
+### 4.2 Forward selection
+```
+mod2 <- lm(ABUND~1, data=Loyn)
+step(mod2, scope=formula(mod1), direction="forward")
+
+Start:  AIC=266.82
+ABUND ~ 1
+
+          Df Sum of Sq    RSS    AIC
++ L.AREA   1    3471.0 2866.9 224.40
++ GRAZE    4    3453.7 2884.2 230.73
++ YR.ISOL  1    1605.8 4732.1 252.46
++ ALT      1     943.5 5394.4 259.80
+<none>                 6337.9 266.82
++ L.DIST   1     101.8 6236.1 267.92
++ L.LDIST  1      88.4 6249.5 268.04
+
+Step:  AIC=224.4
+ABUND ~ L.AREA
+
+          Df Sum of Sq    RSS    AIC
++ GRAZE    4   1136.54 1730.4 204.12
++ YR.ISOL  1    607.35 2259.6 213.06
++ ALT      1    227.68 2639.3 221.76
++ L.LDIST  1    201.93 2665.0 222.31
+<none>                 2866.9 224.40
++ L.DIST   1     65.48 2801.5 225.10
+
+Step:  AIC=204.12
+ABUND ~ L.AREA + GRAZE
+
+          Df Sum of Sq    RSS    AIC
+<none>                 1730.4 204.12
++ ALT      1    5.3723 1725.0 205.95
++ L.LDIST  1    3.9829 1726.4 205.99
++ YR.ISOL  1    3.3474 1727.0 206.01
++ L.DIST   1    1.4276 1729.0 206.08
+
+Call:
+lm(formula = ABUND ~ L.AREA + GRAZE, data = Loyn)
+
+Coefficients:
+(Intercept)       L.AREA       GRAZE2       GRAZE3       GRAZE4       GRAZE5  
+    15.7164       7.2472       0.3826      -0.1893      -1.5916     -11.8938
+```
+### 4.3 Forward-backward hybrid selection
+```
+step(mod2, scope=formula(mod1), direction="both")
+Start:  AIC=266.82
+ABUND ~ 1
+
+          Df Sum of Sq    RSS    AIC
++ L.AREA   1    3471.0 2866.9 224.40
++ GRAZE    4    3453.7 2884.2 230.73
++ YR.ISOL  1    1605.8 4732.1 252.46
++ ALT      1     943.5 5394.4 259.80
+<none>                 6337.9 266.82
++ L.DIST   1     101.8 6236.1 267.92
++ L.LDIST  1      88.4 6249.5 268.04
+
+Step:  AIC=224.4
+ABUND ~ L.AREA
+
+          Df Sum of Sq    RSS    AIC
++ GRAZE    4    1136.5 1730.4 204.12
++ YR.ISOL  1     607.4 2259.6 213.06
++ ALT      1     227.7 2639.3 221.76
++ L.LDIST  1     201.9 2665.0 222.31
+<none>                 2866.9 224.40
++ L.DIST   1      65.5 2801.5 225.10
+- L.AREA   1    3471.0 6337.9 266.82
+
+Step:  AIC=204.12
+ABUND ~ L.AREA + GRAZE
+
+          Df Sum of Sq    RSS    AIC
+<none>                 1730.4 204.12
++ ALT      1      5.37 1725.0 205.95
++ L.LDIST  1      3.98 1726.4 205.99
++ YR.ISOL  1      3.35 1727.0 206.01
++ L.DIST   1      1.43 1729.0 206.08
+- GRAZE    4   1136.54 2866.9 224.40
+- L.AREA   1   1153.85 2884.2 230.73
+
+Call:
+lm(formula = ABUND ~ L.AREA + GRAZE, data = Loyn)
+
+Coefficients:
+(Intercept)       L.AREA       GRAZE2       GRAZE3       GRAZE4       GRAZE5  
+    15.7164       7.2472       0.3826      -0.1893      -1.5916     -11.8938
+``` 
