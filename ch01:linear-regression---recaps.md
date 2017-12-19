@@ -223,6 +223,20 @@ where
 #### (3) `anova`
 ```
 anova(mod1)
+Analysis of Variance Table
+
+Response: ABUND
+          Df Sum Sq Mean Sq  F value    Pr(>F)    
+Site       1 3649.5  3649.5 106.8230 1.831e-13 ***
+AREA       1   13.5    13.5   0.3962  0.532243    
+DIST       1    1.8     1.8   0.0536  0.817973    
+LDIST      1  322.7   322.7   9.4462  0.003588 ** 
+YR.ISOL    1  286.2   286.2   8.3762  0.005843 ** 
+GRAZE      4  474.1   118.5   3.4695  0.014891 *  
+ALT        1   52.7    52.7   1.5416  0.220816    
+Residuals 45 1537.4    34.2                       
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 
 #### 
