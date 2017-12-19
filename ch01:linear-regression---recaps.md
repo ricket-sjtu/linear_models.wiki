@@ -140,7 +140,7 @@ mod1 <- lm(ABUND ~ ., data=Loyn)
 ```
 
 ### 3.1 Get the numerical output
-#### `summary`
+#### (1) `summary`
 ```
 summary(mod1)
 
@@ -190,7 +190,37 @@ The F-test part gives the F-test for the whole model:
 - The $R^2$ and the adjusted $R^2$
 - The $F$ statistic and the corresponding degree of freedoms, and thus the $p$-value.
 
-#### `anova`
+#### (2) `drop1`
+The `drop1` works by dropping each one variable in turn:
+```
+drop1(mod1, test="F")
+Single term deletions
+
+Model:
+ABUND ~ Site + AREA + DIST + LDIST + YR.ISOL + GRAZE + ALT
+        Df Sum of Sq    RSS    AIC F value    Pr(>F)    
+<none>               1537.4 207.50                      
+Site     1    972.27 2509.7 232.94 28.4590 2.996e-06 ***
+AREA     1     38.33 1575.7 206.88  1.1219   0.29516    
+DIST     1     31.87 1569.2 206.65  0.9329   0.33928    
+LDIST    1      8.96 1546.3 205.82  0.2623   0.61103    
+YR.ISOL  1      8.86 1546.2 205.82  0.2594   0.61299    
+GRAZE    4    355.21 1892.6 211.14  2.5993   0.04861 *  
+ALT      1     52.67 1590.0 207.38  1.5416   0.22082    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+##### F-test
+The `F` statistic can be computed:
+$$
+F = \frac{(\text{RSS}_1-\text{RSS}_2)/(p-q)}{\text{RSS}_2/(n-p)}
+$$
+where
+- $\text{RSS}_1$ and $\text{RSS}_2$ are the residual sum of squares of model 1 and model 2;
+- the numbers of parameters for model 2 and 1 are $p$ and $q$, respectively ($p > q$);
+- the degree of freedom is $(p-q, n-p)$  
+
+#### (3) `anova`
 ```
 anova(mod1)
 ```
