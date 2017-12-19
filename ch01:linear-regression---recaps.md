@@ -136,7 +136,7 @@ Before conducting the linear regression, you should know what you want to do. It
 
 ## 3. An example
 ```
-mod1 <- lm(ABUND ~ ., data=Loyn)
+mod1 <- lm(ABUND ~ L.AREA+L.DIST+L.LDIST+YR.ISOL+GRAZE+ALT, data=Loyn)
 ```
 
 ### 3.1 Get the numerical output
@@ -145,31 +145,31 @@ mod1 <- lm(ABUND ~ ., data=Loyn)
 summary(mod1)
 
 Call:
-lm(formula = ABUND ~ ., data = Loyn)
+lm(formula = ABUND ~ L.AREA + L.DIST + L.LDIST + YR.ISOL + GRAZE + 
+    ALT, data = Loyn)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
--16.1614  -2.6190   0.0995   2.5844  12.5921 
+-15.8992  -2.7245  -0.2772   2.7052  11.2811 
 
 Coefficients:
-              Estimate Std. Error t value Pr(>|t|)    
-(Intercept)  62.714960 112.575592   0.557   0.5802    
-Site          0.394896   0.074024   5.335    3e-06 ***
-AREA         -0.003869   0.003653  -1.059   0.2952    
-DIST          0.004285   0.004436   0.966   0.3393    
-LDIST        -0.000569   0.001111  -0.512   0.6110    
-YR.ISOL      -0.028964   0.056865  -0.509   0.6130    
-GRAZE2       -0.018573   3.143255  -0.006   0.9953    
-GRAZE3        0.453100   2.866949   0.158   0.8751    
-GRAZE4       -1.873058   3.178261  -0.589   0.5586    
-GRAZE5      -11.020270   4.604104  -2.394   0.0209 *  
-ALT           0.029725   0.023941   1.242   0.2208    
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  36.68025  115.16348   0.319   0.7515    
+L.AREA        6.83303    1.50330   4.545 3.97e-05 ***
+L.DIST        0.33286    2.74778   0.121   0.9041    
+L.LDIST       0.79765    2.13759   0.373   0.7107    
+YR.ISOL      -0.01277    0.05803  -0.220   0.8267    
+GRAZE2        0.52851    3.25221   0.163   0.8716    
+GRAZE3        0.06601    2.95871   0.022   0.9823    
+GRAZE4       -1.24877    3.19838  -0.390   0.6980    
+GRAZE5      -12.47309    4.77827  -2.610   0.0122 *  
+ALT           0.01070    0.02390   0.448   0.6565    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-Residual standard error: 5.845 on 45 degrees of freedom
-Multiple R-squared:  0.7574,	Adjusted R-squared:  0.7035 
-F-statistic: 14.05 on 10 and 45 DF,  p-value: 8.127e-11
+Residual standard error: 6.105 on 46 degrees of freedom
+Multiple R-squared:  0.7295,	Adjusted R-squared:  0.6766 
+F-statistic: 13.78 on 9 and 46 DF,  p-value: 2.115e-10
 ```
 ##### `Coefficients` part:
 - the estimated regression coefficients, 
@@ -197,16 +197,15 @@ drop1(mod1, test="F")
 Single term deletions
 
 Model:
-ABUND ~ Site + AREA + DIST + LDIST + YR.ISOL + GRAZE + ALT
-        Df Sum of Sq    RSS    AIC F value    Pr(>F)    
-<none>               1537.4 207.50                      
-Site     1    972.27 2509.7 232.94 28.4590 2.996e-06 ***
-AREA     1     38.33 1575.7 206.88  1.1219   0.29516    
-DIST     1     31.87 1569.2 206.65  0.9329   0.33928    
-LDIST    1      8.96 1546.3 205.82  0.2623   0.61103    
-YR.ISOL  1      8.86 1546.2 205.82  0.2594   0.61299    
-GRAZE    4    355.21 1892.6 211.14  2.5993   0.04861 *  
-ALT      1     52.67 1590.0 207.38  1.5416   0.22082    
+ABUND ~ L.AREA + L.DIST + L.LDIST + YR.ISOL + GRAZE + ALT
+        Df Sum of Sq    RSS    AIC F value   Pr(>F)    
+<none>               1714.4 211.60                     
+L.AREA   1    770.01 2484.4 230.38 20.6603 3.97e-05 ***
+L.DIST   1      0.55 1715.0 209.62  0.0147  0.90411    
+L.LDIST  1      5.19 1719.6 209.77  0.1392  0.71075    
+YR.ISOL  1      1.81 1716.2 209.66  0.0485  0.82675    
+GRAZE    4    413.50 2127.9 215.70  2.7736  0.03799 *  
+ALT      1      7.47 1721.9 209.85  0.2004  0.65650    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
@@ -226,15 +225,14 @@ anova(mod1)
 Analysis of Variance Table
 
 Response: ABUND
-          Df Sum Sq Mean Sq  F value    Pr(>F)    
-Site       1 3649.5  3649.5 106.8230 1.831e-13 ***
-AREA       1   13.5    13.5   0.3962  0.532243    
-DIST       1    1.8     1.8   0.0536  0.817973    
-LDIST      1  322.7   322.7   9.4462  0.003588 ** 
-YR.ISOL    1  286.2   286.2   8.3762  0.005843 ** 
-GRAZE      4  474.1   118.5   3.4695  0.014891 *  
-ALT        1   52.7    52.7   1.5416  0.220816    
-Residuals 45 1537.4    34.2                       
+          Df Sum Sq Mean Sq F value    Pr(>F)    
+L.AREA     1 3471.0  3471.0 93.1303 1.247e-12 ***
+L.DIST     1   65.5    65.5  1.7568  0.191565    
+L.LDIST    1  136.5   136.5  3.6630  0.061868 .  
+YR.ISOL    1  458.8   458.8 12.3109  0.001019 ** 
+GRAZE      4  484.2   121.1  3.2480  0.019863 *  
+ALT        1    7.5     7.5  0.2004  0.656502    
+Residuals 46 1714.4    37.3                      
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
