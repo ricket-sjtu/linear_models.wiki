@@ -18,6 +18,10 @@ attach(Loyn)
 
 ### 1.1 outlier detection
 - **Histogram**
+```
+par(mfrow=c(4,2), mar=c(1,1,1,1.5))
+hist(AREA)
+```
 - **Boxplot**
 - **Dotchart**
 - **Skewness**:
@@ -57,6 +61,41 @@ R <- cov2cor(v) # convert covariance matrix to correlation matrix
 detR <- det(R) # compute the determinant of the correlation matrix
 ```
 - **Pairwise scatterplot**
+```
+panel.cor <- function(x, y, digits=1, prefix="", cex.cor=6)
+{
+   usr <- par("usr"); on.exit(par(usr))
+   par(usr = c(0, 1, 0, 1))
+   r1 <- cor(x, y, use="pairwise.complete.obs")
+   r <- abs(cor(x, y, use="pairwise.complete.obs"))
+   txt <- format(c(r1, 0.123456789), digits=digits)[1]
+   txt <- paste(prefix, txt, sep="")
+   if (missing(cex.cor)) {
+      cex <- 0.9/strwidth(txt)
+   } else {
+      cex <- cex.cor
+   }
+   text(0.5, 0.5, txt, cex=cex*r)
+}
+panel.smooth2 <- function(x, y, col=par("col"), bg=NA, pch=par("pch"),
+      cex=1, col.smooth="black", span=2/3, iter=3, ...)
+{
+   points(x, y, pch=pch, col=col, bg=bg, cex=cex)
+   ok <- is.finite(x) & is.finite(y)
+   if (any(ok))
+      lines(stats::lowess(x[ok], y[ok], f=span, iter=iter), col=1, ...)
+}
+panel.hist <- function(x, ...)
+{
+   usr <- par("usr"); onexit(par(usr))
+   par(c(usr[1:2], 0, 1.5))
+   h <- hist(x, plot=F)
+   breaks <- h$breaks; nB <- length(breaks)
+   y <- h$counts; y <- y/max(y)
+   rect(breaks[-nB], 0, breaks[-1], y, col="white", ...)
+}
+pairs(Z[,2:7], upper.panel=panel.cor, lower.panel=panel.smooth2, diag.panel=panel.hist)
+```
 - **Correlation coefficients**
 - **Variance Inflation factors (VIF)**
 ```
@@ -72,3 +111,70 @@ rownames(result) <- terms
 colnames(result) <- c("GVIF", "Df", "GVIF^(1/2Df)")
 result
 ```
+
+### 1.3 Relationship
+The most straightforward tool for discovering and presenting the relationship between the response and the explanatory variables is also pair plot between each predictor and the outcome. If the number of predictors is more than 10-15, the pair plot is less useful. However, if you have more than 10 independent variables, it is very likely there exists high collinearity.
+```
+library(lattice)
+coplot()
+xyplot()
+```
+
+## 2. Linear regression
+
+### 2.1 What is your aim of analysis?
+Before conducting the linear regression, you should know what you want to do. It is very difficult to include multiple interaction terms in your model for a small set of observations, especially when there are multiple nominal explanatory variables with more than two levels involved. In fact, we need at least 10 observations for each combination.
+
+### 2.2 Opinions on the subject of interactions
+- Start with a model without interaction terms. Apply the model selection and model validation. If the validation shows that there are patterns in the residuals, investigate why. Adding interaction terms may be a way to improve your model.
+- Use domain knowledge to decide which interaction terms should be added.
+- Apply a data exploration to determine which interactions should be added.
+- Identify the prime predictors of interest. Include interactions between these predictors and the other variables.
+- Include only the main terms and the two-way interaction terms.
+- Include the higher-order interactions only if you have good reasons to do so.
+- Include all interactions by default?
+
+## 3. An example
+```
+mod1 <- lm(ABUND ~ ., data=Loyn)
+```
+
+### 3.1 Get the numerical output
+#### `summary`
+```
+summary(mod1)
+
+Call:
+lm(formula = ABUND ~ ., data = Loyn)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-16.1614  -2.6190   0.0995   2.5844  12.5921 
+
+Coefficients:
+              Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  62.714960 112.575592   0.557   0.5802    
+Site          0.394896   0.074024   5.335    3e-06 ***
+AREA         -0.003869   0.003653  -1.059   0.2952    
+DIST          0.004285   0.004436   0.966   0.3393    
+LDIST        -0.000569   0.001111  -0.512   0.6110    
+YR.ISOL      -0.028964   0.056865  -0.509   0.6130    
+GRAZE2       -0.018573   3.143255  -0.006   0.9953    
+GRAZE3        0.453100   2.866949   0.158   0.8751    
+GRAZE4       -1.873058   3.178261  -0.589   0.5586    
+GRAZE5      -11.020270   4.604104  -2.394   0.0209 *  
+ALT           0.029725   0.023941   1.242   0.2208    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 5.845 on 45 degrees of freedom
+Multiple R-squared:  0.7574,	Adjusted R-squared:  0.7035 
+F-statistic: 14.05 on 10 and 45 DF,  p-value: 8.127e-11
+```
+
+#### `anova`
+```
+anova(mod1)
+```
+
+#### 
