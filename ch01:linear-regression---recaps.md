@@ -171,7 +171,7 @@ Residual standard error: 5.845 on 45 degrees of freedom
 Multiple R-squared:  0.7574,	Adjusted R-squared:  0.7035 
 F-statistic: 14.05 on 10 and 45 DF,  p-value: 8.127e-11
 ```
-The **Coefficients** part gives:
+##### `Coefficients` part:
 - the estimated regression coefficients, 
 - standard errors,
 - $t$-values, and
@@ -183,6 +183,12 @@ For the nomianl variable `GRAZE`, four dummy variables are created:
 - `GRAZE4`
 - `GRAZE5`
 and `GRAZE1` is treated as the baseline.
+
+##### F-test part
+The F-test part gives the F-test for the whole model:
+- The **residual standard error** and the **residual degree of freedom**
+- The $R^2$ and the adjusted $R^2$
+- The $F$ statistic and the corresponding degree of freedoms, and thus the $p$-value.
 
 #### `anova`
 ```
