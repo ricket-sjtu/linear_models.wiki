@@ -11,3 +11,13 @@ The intuition behind this is that since $h(\mathbf{x})$ can be factored out from
 In the exponential case, the factorization is $h(\mathbf{x})=c(\mathbf{x})$ and $g(\theta,T(\mathbf{x}))=d(\theta) \exp(a(\theta),b(x))$. Thus $g$ depends on $\mathbf{x}$ solely through the function $b(\mathbf{x})$.
 
 ## Examples
+Show that $\mathbf{X}_{1:n}$ (the minimum order statistic) is sufficient for $\eta$, in the case of a random sample $(X_1,\dots,X_n)$ where $X_i \sim EXP(1,\eta)$.
+#### Proof
+For a exponential distribution $X \sim EXP(1, \eta)$, the density function is:
+$$
+f_X(x) = \exp(-(x - \eta)) \mathbf{1}(x \ge \eta)
+$$
+Then the joint distribution for the sample $X_1, \dots, X_n$ is:
+$$
+\prod_{i=1}^n f(x_i) = \prod_{i=1}^n \exp(-(x_i - \eta)) \mathbf{1}(x_i \ge \eta) = \exp(-\sum_{i=1}^n x_i) \exp(n \eta) \prod_{i=1}^n I(x_i \ge \eta) = \exp(-\sum_{i=1}^n x_i) \exp(n \eta) \mathbf{1}(\min_i x_i \ge \eta)
+$$
