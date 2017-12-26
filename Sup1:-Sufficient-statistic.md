@@ -21,3 +21,16 @@ Then the joint distribution for the sample $X_1, \dots, X_n$ is:
 $$
 \prod_{i=1}^n f(x_i) = \prod_{i=1}^n \exp(-(x_i - \eta)) \mathbf{1}(x_i \ge \eta) = \exp(-\sum_{i=1}^n x_i) \exp(n \eta) \prod_{i=1}^n I(x_i \ge \eta) = \exp(-\sum_{i=1}^n x_i) \exp(n \eta) \mathbf{1}(\min_i x_i \ge \eta)
 $$
+Thus
+$$
+h(x_1, \dots, x_n) = \exp(-\sum_{i=1}^n x_i)
+$$
+and
+$$
+g(x_1, \dots, x_n, \eta) = \exp(n \eta)\mathbf{1}(\min_i x_i \ge \eta)
+$$
+so
+$$
+T(x_1, \dots, x_n) = \min_i x_i
+$$
+Thus the minimum order statistic is the sufficient statistic for $\eta$ in this case.
