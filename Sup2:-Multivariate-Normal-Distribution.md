@@ -17,7 +17,16 @@ and $Ax + b \sim N_q(A\mu+b, A \Sigma A^T)$.
 5. If $\Sigma \succ 0$ (pd) in $\mathbf{x} \sim N_p(\mu, \Sigma)$, then the pdf of 
 $\mathbf{x}$ is $f(\mathbf{x}) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}} 
 \exp(-\frac{1}{2} (x-\mu)^T \Sigma^{-1} (x-\mu))$
-6. $(x-\mu)^T \Sigma^{-1} (x-\mu) \sim \chi^2_p$
+6. The subcomponent of $\mathbf{x} = (\mathbf{x}^{(1)}, \mathbf{x}^{(2)})$ with 
+corresponding means $(\mu^{(1)}, \mu^{(2)})$ and $\Sigma = \begin{pmatrix}
+\Sigma_{11} & \Sigma_{12}\\
+\Sigma_{21} & \Sigma_{22}
+\end{pmatrix}$, $x^{(1)}$ and $x^{(2)}$ are independent $\iff \Sigma_{12}=
+\Sigma_{21} = 0$.
+7. The conditional distribution $x^{(1) | x^{(2)}} \sim N_q(\mu^{1} + 
+\Sigma_{12}\Sigma_{22}^{-1}(x^{2} - \mu^{(2)}), \Sigma_{11 \dot 2})$, where 
+$\Sigma_{11 \dot 2} = \Sigma_{11} - \Sigma_{12} \Sigma_{22}^{-1} \Sigma_{21}$
+$(x-\mu)^T \Sigma^{-1} (x-\mu) \sim \chi^2_p$
 
 #### Proof
 Since $\Sigma \succ 0$ (positive definite), $\Sigma$ can be decomposed using spectrum decomposition:
