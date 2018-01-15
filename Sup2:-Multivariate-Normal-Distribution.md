@@ -14,6 +14,9 @@ x_{p-q \times 1}^{(2)}
 N_{p-q}(\mu^{(2)}, \Sigma_{22})$.
 4. For $A \in \mathbb{R}^{q \times p}$, $\mathbf{Ax} \sim N_q(A\mu, A\Sigma A^T)$; 
 and $Ax + b \sim N_q(A\mu+b, A \Sigma A^T)$.
-5. If $\Sigma > 0$ (pd) in $\mathbf{x} \sim N_p(\mu, \Sigma)$, then the pdf of 
+5. If $\Sigma \succeq 0$ (pd) in $\mathbf{x} \sim N_p(\mu, \Sigma)$, then the pdf of 
 $\mathbf{x}$ is $f(\mathbf{x}) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}} 
 \exp(-\frac{1}{2} (x-\mu)^T \Sigma^{-1} (x-\mu))$
+
+#### Proof
+Since $\Sigma \succeq 0$ 
