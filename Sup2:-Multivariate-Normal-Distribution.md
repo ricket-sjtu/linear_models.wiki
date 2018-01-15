@@ -14,9 +14,26 @@ x_{p-q \times 1}^{(2)}
 N_{p-q}(\mu^{(2)}, \Sigma_{22})$.
 4. For $A \in \mathbb{R}^{q \times p}$, $\mathbf{Ax} \sim N_q(A\mu, A\Sigma A^T)$; 
 and $Ax + b \sim N_q(A\mu+b, A \Sigma A^T)$.
-5. If $\Sigma \succeq 0$ (pd) in $\mathbf{x} \sim N_p(\mu, \Sigma)$, then the pdf of 
+5. If $\Sigma \succ 0$ (pd) in $\mathbf{x} \sim N_p(\mu, \Sigma)$, then the pdf of 
 $\mathbf{x}$ is $f(\mathbf{x}) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}} 
 \exp(-\frac{1}{2} (x-\mu)^T \Sigma^{-1} (x-\mu))$
 
 #### Proof
-Since $\Sigma \succeq 0$ 
+Since $\Sigma \succ 0$ (positive definite), $Sigma$ can be decomposed using spectrum decomposition:
+$$
+\Sigma = \mathbf{P} \mathbf{D}_\lambda \mathbf{P}^T
+$$
+then
+$$
+\Sigma^{-1/2} = \mathbf{P} \mathbf{D}_{\lambda}^{-1/2} \mathbf{P}^T
+$$.
+
+Conduct transformation on $\mathbf{x}$:
+$$
+\mathbf{y} &=& \Sigma^{-1/2} (\mathbf{x} - \mu)
+$$
+then
+$$
+\mathbf{y} \sim N_p(0, \Sigma^{-1/2} \Sigma \Sigma^{-1/2} = N_p(0, \mathbf{I}_p))
+$$
+which means that $y_1, \dots, y_p$ are i.i.d univariate standard normal variables. 
