@@ -17,6 +17,7 @@ and $Ax + b \sim N_q(A\mu+b, A \Sigma A^T)$.
 5. If $\Sigma \succ 0$ (pd) in $\mathbf{x} \sim N_p(\mu, \Sigma)$, then the pdf of 
 $\mathbf{x}$ is $f(\mathbf{x}) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}} 
 \exp(-\frac{1}{2} (x-\mu)^T \Sigma^{-1} (x-\mu))$
+6. $(x-\mu)^T \Sigma^{-1} (x-\mu) \sim \chi^2_p$
 
 #### Proof
 Since $\Sigma \succ 0$ (positive definite), $\Sigma$ can be decomposed using spectrum decomposition:
