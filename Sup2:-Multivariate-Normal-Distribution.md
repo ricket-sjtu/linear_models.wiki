@@ -23,7 +23,9 @@ Since $\Sigma \succ 0$ (positive definite), $\Sigma$ can be decomposed using spe
 $$
 \Sigma = \mathbf{P} \mathbf{D}_\lambda \mathbf{P}^T
 $$
+
 then
+
 $$
 \Sigma^{-1/2} = \mathbf{P} \mathbf{D}_{\lambda}^{-1/2} \mathbf{P}^T
 $$.
