@@ -23,9 +23,9 @@ corresponding means $(\mu^{(1)}, \mu^{(2)})$ and $\Sigma = \begin{pmatrix}
 \Sigma_{21} & \Sigma_{22}
 \end{pmatrix}$, $x^{(1)}$ and $x^{(2)}$ are independent $\iff \Sigma_{12}=
 \Sigma_{21} = 0$.
-7. The conditional distribution $x^{(1) | x^{(2)}} \sim N_q(\mu^{1} + 
-\Sigma_{12}\Sigma_{22}^{-1}(x^{2} - \mu^{(2)}), \Sigma_{11 \dot 2})$, where 
-$\Sigma_{11 \dot 2} = \Sigma_{11} - \Sigma_{12} \Sigma_{22}^{-1} \Sigma_{21}$
+7. The conditional distribution $x^{(1)} | x^{(2)} \sim N_q(\mu^{1} + 
+\Sigma_{12}\Sigma_{22}^{-1}(x^{2} - \mu^{(2)}), \Sigma_{11 \cdot 2})$, where 
+$\Sigma_{11 \cdot 2} = \Sigma_{11} - \Sigma_{12} \Sigma_{22}^{-1} \Sigma_{21}$
 $(x-\mu)^T \Sigma^{-1} (x-\mu) \sim \chi^2_p$
 
 #### Proof
