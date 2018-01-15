@@ -36,6 +36,6 @@ $$
 $$
 then
 $$
-\mathbf{y} \sim N_p(0, \Sigma^{-1/2} \Sigma \Sigma^{-1/2} = N_p(0, \mathbf{I}_p))
+\mathbf{y} \sim N_p(0, \Sigma^{-1/2} \Sigma \Sigma^{-1/2}) = N_p(0, \mathbf{I}_p)
 $$
 which means that $y_1, \dots, y_p$ are i.i.d univariate standard normal variables. 
