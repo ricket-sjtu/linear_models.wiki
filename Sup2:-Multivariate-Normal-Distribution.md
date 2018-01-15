@@ -1,12 +1,7 @@
 ### Properties
-#### 1.
-If $\mathbf{X} \sim N_p(\mu, \Sigma)$, then $\mathbf{X}-\mu \sim N_p(0, \Sigma)$
-
-#### 2.
-Each component of $\mathbf{x}$ is univariate normal. In fact, $x_i \sim N(\mu_i, \Sigma_{ii})$.
-
-#### 3.
-Any subvector of $\mathbf{x} = \begin{pmatrix}
+1. If $\mathbf{X} \sim N_p(\mu, \Sigma)$, then $\mathbf{X}-\mu \sim N_p(0, \Sigma)$
+2. Each component of $\mathbf{x}$ is univariate normal. In fact, $x_i \sim N(\mu_i, \Sigma_{ii})$.
+3. Any subvector of $\mathbf{x} = \begin{pmatrix}
 x_{q \times 1}^{(1)} \\\\
 x_{p-q \times 1}^{(2)}
 \end{pmatrix}$ with corresponding mean vector $\mu = \begin{pmatrix}
