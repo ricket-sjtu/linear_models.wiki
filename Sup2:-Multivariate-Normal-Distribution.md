@@ -19,7 +19,7 @@ $\mathbf{x}$ is $f(\mathbf{x}) = \frac{1}{(2\pi)^{p/2} |\Sigma|^{1/2}}
 \exp(-\frac{1}{2} (x-\mu)^T \Sigma^{-1} (x-\mu))$
 
 #### Proof
-Since $\Sigma \succ 0$ (positive definite), $Sigma$ can be decomposed using spectrum decomposition:
+Since $\Sigma \succ 0$ (positive definite), $\Sigma$ can be decomposed using spectrum decomposition:
 $$
 \Sigma = \mathbf{P} \mathbf{D}_\lambda \mathbf{P}^T
 $$
@@ -30,7 +30,7 @@ $$.
 
 Conduct transformation on $\mathbf{x}$:
 $$
-\mathbf{y} &=& \Sigma^{-1/2} (\mathbf{x} - \mu)
+\mathbf{y} = \Sigma^{-1/2} (\mathbf{x} - \mu)
 $$
 then
 $$
