@@ -27,6 +27,7 @@ corresponding means $(\mu^{(1)}, \mu^{(2)})$ and $\Sigma = \begin{pmatrix}
 \Sigma_{12}\Sigma_{22}^{-1}(x^{(2)} - \mu^{(2)}), \Sigma_{11 \cdot 2})$, where 
 $\Sigma_{11 \cdot 2} = \Sigma_{11} - \Sigma_{12} \Sigma_{22}^{-1} \Sigma_{21}$
 8. $(x-\mu)^T \Sigma^{-1} (x-\mu) \sim \chi^2_p$
+9. Suppose $x \sim N_p(\mu, \Sigma)$ and $\text{rank}(\Sigma) = r, r<p$, then $(x-\mu)^T B (x-\mu) \sim \chi^2_r$, if $B$ is the generalized inverse of $\Sigma$.
 
 #### Proof
 Since $\Sigma \succ 0$ (positive definite), $\Sigma$ can be decomposed using spectrum decomposition:
