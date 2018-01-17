@@ -1,4 +1,10 @@
 ## What is sufficient statistic?
+- Let $X_1, X_2, \dots, X_n$ be \emph{i.i.d.} from a distribution with pdf or pmf $f(x;\theta), \theta \in \Omega$.
+- Let $t=T(X_1, \dots, X_n)$ be a statistic that has a pdf or pmf $f_{T}(t;\theta)$.
+- $t$ is a \textbf{sufficient statistic} for $\theta$ if and only if the joint conditional distribution of $X_1, \dots, X_n$ given $t$ does not depend on $\theta$.
+- In other words, $\frac{\prod_{i=1}^n f(x_i; \theta)}{f_T(t;\theta)} = H(x_1, \dots, x_n)$ does not depend on $\theta$. 
+
+### Neyman-Fisher factorization theorem (奈曼-菲舍尔分解定理)
 Say you have a density function $f(\mathbf{x} \| \theta)$ which can be factorized like this:
 $$
 f(\mathbf{x} \| \theta) = h(\mathbf{x}) \cdot g(\theta, T(\mathbf{x}))
