@@ -17,11 +17,11 @@ and
 $$
 \sigma_{11} \in \mathbb{R}^{p_1 \times p_1}; \Sigma_{22} \in \mathbb{R}^{p_2 \times p_2}; \sigma_{12} \in \mathbb{R}^{p_2 \times p_1}
 $$
-then
+then the conditional expectation and variance
 $$
-E(x_1 \big| X_{(2)}=x_{(2)}) = \mu_1 + \sigma_{12}'\Sigma_{22}^{-1}(x_{(2)}-\mu_{(2)})
+Exp(x_1 \big| X_{(2)}=x_{(2)}) = \mu_1 + \sigma_{12}'\Sigma_{22}^{-1}(x_{(2)}-\mu_{(2)})
 $$
 and 
 $$
-V(x_1 \big| X_{(2)}=x_{(2)}) = \sigma_{11} - \sigma_{12}' \Sigma_{22}^{-1}\sigma_{12}
+Var(x_1 \big| X_{(2)}=x_{(2)}) = \sigma_{11} - \sigma_{12}' \Sigma_{22}^{-1}\sigma_{12}
 $$
